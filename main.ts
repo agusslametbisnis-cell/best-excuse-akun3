@@ -23,6 +23,10 @@ if (LINE.includes("\n") || LINE.trim().length === 0) {
 if ((LINE.match(/[.!?]/g) ?? []).length !== 1 || !LINE.endsWith(".")) {
   throw new Error("entry must be a single sentence");
 }
+// No padded or double-spaced line: the line must be exactly as written.
+if (LINE !== LINE.trim() || LINE.includes("  ")) {
+  throw new Error("entry must not have leading/trailing or double spaces");
+}
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
